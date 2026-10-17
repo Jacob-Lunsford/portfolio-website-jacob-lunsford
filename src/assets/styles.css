@@ -1,0 +1,25 @@
+:root {
+  --primary-dark: #1e2a38;
+  --primary-blue: #3a7dff;
+  --gray-light: #f2f4f7;
+  --text-dark: #1a1a1a;
+  --text-light: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--gray-light);
+  color: var(--text-dark);
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}

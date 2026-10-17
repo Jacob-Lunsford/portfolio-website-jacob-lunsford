@@ -1,0 +1,16 @@
+<template>
+  <NavBar />
+  <main class="main-content">
+    <router-view />
+  </main>
+</template>
+
+<script setup>
+import NavBar from './components/NavBar.vue'
+</script>
+
+<style>
+.main-content {
+  padding-top: 2rem;
+}
+</style>
