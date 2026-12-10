@@ -27,13 +27,13 @@
       </p>
 
       <ul class="skills-list">
-        <li>HTML</li>
-        <li>CSS</li>
-        <li>JavaScript</li>
-        <li>Vue 3</li>
-        <li>Vite</li>
-        <li>Git and GitHub</li>
-        <li>Responsive Web Design</li>
+        <li class="skill-chip">HTML</li>
+        <li class="skill-chip">CSS</li>
+        <li class="skill-chip">JavaScript</li>
+        <li class="skill-chip">Vue 3</li>
+        <li class="skill-chip">Vite</li>
+        <li class="skill-chip">Git and GitHub</li>
+        <li class="skill-chip">Responsive Web Design</li>
       </ul>
 
       <h2 class="subtitle">My Goals</h2>
@@ -57,49 +57,63 @@
 .about-container {
   display: flex;
   justify-content: center;
-  padding: 3rem 1.5rem;
-  background: #f2f4f7;
+  padding: 4rem 1.5rem;
+  background: var(--gray-light);
 }
 
 .about-content {
-  max-width: 900px;
+  max-width: 820px;
   width: 100%;
+  padding: clamp(1.5rem, 5vw, 3.5rem);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: 0 16px 48px rgba(20, 35, 56, 0.06);
 }
 
 .title {
-  font-size: 2.8rem;
   margin-bottom: 1.5rem;
-  color: #1e2a38;
+  color: var(--primary-dark);
+  font-size: clamp(2.2rem, 5vw, 3rem);
+  line-height: 1.15;
+  letter-spacing: -0.04em;
 }
 
 .subtitle {
-  font-size: 1.6rem;
-  margin: 1.5rem 0 1rem;
-  color: #3a7dff;
+  margin: 2rem 0 0.8rem;
+  color: var(--primary-blue);
+  font-size: 1.35rem;
+  font-weight: 650;
 }
 
 .description {
-  font-size: 1.1rem;
-  line-height: 1.6;
-  color: #2c2c2c;
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  line-height: 1.8;
   margin-bottom: 1rem;
 }
 
 .skills-list {
-  margin-left: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
   margin-bottom: 1.5rem;
-  color: #2c2c2c;
-  font-size: 1.1rem;
-  line-height: 1.8;
+  list-style: none;
+}
+
+.skill-chip {
+  padding: 0.45rem 0.8rem;
+  border: 1px solid #d5e4fa;
+  border-radius: 999px;
+  color: #2457a5;
+  background: #f0f6ff;
+  font-size: 0.9rem;
+  font-weight: 600;
 }
 
 @media (max-width: 768px) {
   .about-container {
-    padding: 2rem 1.5rem;
-  }
-
-  .title {
-    font-size: 2.3rem;
+    padding: 2.5rem 1.25rem;
   }
 }
 </style>

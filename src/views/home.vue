@@ -1,94 +1,194 @@
 <template>
   <section class="home-container">
     <div class="hero">
-      <img
-        class="profile-img"
-        src="/profile.jpg"
-        alt="Professional photo of Jacob Lunsford"
-      />
-
       <div class="intro">
-        <h1 class="title">Jacob Lunsford</h1>
-        <h2 class="subtitle">Aspiring  Developer</h2>
+        <p class="eyebrow">Aspiring Web Developer</p>
+        <h1 class="title">Hi, I’m <span>Jacob Lunsford</span></h1>
+        <h2 class="subtitle">Building thoughtful, useful web experiences.</h2>
 
         <p class="description">
-          Since a young age, I’ve been fascinated with technology and how things
-          work behind the scenes. That curiosity pushed me to self‑teach nearly
-          everything I know today from basic HTML to building full web
-          applications. I’m now pursuing a future in web development, focusing
-          on creating clean, modern, and meaningful digital experiences.
+          I’ve been curious about technology for as long as I can remember.
+          That curiosity led me to teach myself web development, from the
+          fundamentals of HTML and CSS to building applications with Vue. I’m
+          focused on growing as a developer and creating clean, accessible
+          experiences that solve real problems.
         </p>
 
-        <p class="description">
-          My goal is to continue growing as a developer, learning new things
-          everyday about technology and the applications of developing applications.
-         I’m committed to building a career where I can solve real problems, design intuitive
-         interfaces, and contribute to impactful projects.
-        </p>
+        <div class="hero-actions">
+          <router-link to="/projects" class="button button-primary">Explore my projects</router-link>
+          <router-link to="/about" class="button button-secondary">More about me</router-link>
+        </div>
+      </div>
+
+      <div class="profile-wrap">
+        <img
+          class="profile-img"
+          src="/profile.jpg"
+          alt="Professional photo of Jacob Lunsford"
+        />
+        <span class="profile-caption">Always learning. Always building.</span>
       </div>
     </div>
   </section>
 </template>
 
-<script setup>
-</script>
-
 <style scoped>
 .home-container {
-  display: flex;
-  justify-content: center;
-  padding: 3rem 1.5rem;
-  background: #f2f4f7;
+  min-height: 620px;
+  display: grid;
+  place-items: center;
+  padding: 5rem 1.5rem;
+  background:
+    radial-gradient(ellipse at 82% 18%, rgba(55, 120, 229, 0.1), transparent 34%),
+    var(--gray-light);
 }
 
 .hero {
-  max-width: 900px;
+  width: 100%;
+  max-width: 1060px;
   display: flex;
   flex-direction: row;
-  gap: 2rem;
+  justify-content: space-between;
   align-items: center;
-}
-
-.profile-img {
-  width: 260px;
-  height: 260px;
-  object-fit: cover;
-  border-radius: 12px;
-  border: 4px solid #1e2a38;
+  gap: clamp(2.5rem, 7vw, 6rem);
 }
 
 .intro {
-  flex: 1;
+  max-width: 650px;
+}
+
+.eyebrow {
+  margin-bottom: 0.9rem;
+  color: var(--primary-blue);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.profile-img {
+  width: min(320px, 34vw);
+  height: min(360px, 38vw);
+  object-fit: cover;
+  border-radius: 28px;
+  border: 8px solid var(--surface);
+  box-shadow: 0 24px 60px rgba(20, 35, 56, 0.17);
+}
+
+.profile-wrap {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 0.9rem;
 }
 
 .title {
-  font-size: 2.8rem;
-  margin: 0;
-  color: #1e2a38;
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+  color: var(--primary-dark);
+}
+
+.title span {
+  color: var(--primary-blue);
 }
 
 .subtitle {
-  font-size: 1.6rem;
-  margin: 0.3rem 0 1rem;
-  color: #3a7dff;
+  margin: 1rem 0 1.2rem;
+  color: var(--text-muted);
+  font-size: clamp(1.2rem, 2.5vw, 1.65rem);
+  font-weight: 500;
+  line-height: 1.4;
 }
 
 .description {
-  font-size: 1.1rem;
-  line-height: 1.6;
-  color: #2c2c2c;
-  margin-bottom: 1rem;
+  max-width: 620px;
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 1.8rem;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0.7rem 1.15rem;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  font-size: 0.95rem;
+  font-weight: 650;
+  text-decoration: none;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+
+.button-primary {
+  color: var(--text-light);
+  background: var(--primary-blue);
+}
+
+.button-primary:hover {
+  background: #2867cf;
+}
+
+.button-secondary {
+  color: var(--primary-dark);
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+.button-secondary:hover {
+  background: #edf3fa;
+}
+
+.profile-caption {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
 }
 
 @media (max-width: 768px) {
+  .home-container {
+    min-height: auto;
+    padding: 3.5rem 1.25rem;
+  }
+
   .hero {
     flex-direction: column;
-    text-align: center;
+    align-items: flex-start;
+    gap: 2.5rem;
   }
 
   .profile-img {
-    width: 200px;
-    height: 200px;
+    width: min(280px, 75vw);
+    height: min(320px, 85vw);
+  }
+
+  .profile-wrap {
+    align-self: center;
+  }
+}
+
+@media (max-width: 420px) {
+  .hero-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .button {
+    width: 100%;
   }
 }
 </style>
